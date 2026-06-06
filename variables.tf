@@ -1,12 +1,6 @@
 variable "vpc_id" {
-  description = "The ID of the VPC where subnets will be created"
+  description = "The ID of the VPC"
   type        = string
-}
-
-variable "environment" {
-  description = "Environment name (dev, staging, prod)"
-  type        = string
-  default     = "dev"
 }
 
 variable "project_name" {
@@ -14,32 +8,40 @@ variable "project_name" {
   type        = string
 }
 
-# ---------- PUBLIC SUBNET VARIABLES ----------
-variable "public_subnet_cidrs" {
-  description = "List of CIDR blocks for public subnets (Web Tier)"
-  type        = list(string)
-  default     = ["10.0.1.0/24", "10.0.2.0/24"]
+variable "environment" {
+  description = "Environment name"
+  type        = string
+  default     = "dev"
 }
 
-# ---------- PRIVATE APP SUBNET VARIABLES ----------
-variable "private_app_subnet_cidrs" {
-  description = "List of CIDR blocks for private subnets (App Tier)"
-  type        = list(string)
-  default     = ["10.0.3.0/24", "10.0.4.0/24"]
-}
-
-# ---------- PRIVATE DB SUBNET VARIABLES ----------
-variable "private_db_subnet_cidrs" {
-  description = "List of CIDR blocks for private subnets (Database Tier)"
-  type        = list(string)
-  default     = ["10.0.5.0/24", "10.0.6.0/24"]
-}
-
-# ---------- AVAILABILITY ZONES ----------
 variable "availability_zones" {
-  description = "List of availability zones to use"
+  description = "List of availability zones"
   type        = list(string)
   default     = ["us-east-1a", "us-east-1b"]
+}
+
+# ================================================
+# GENERIC SUBNET DEFINITION
+# User defines their own subnets
+# Works for ANY project!
+# ================================================
+
+variable "public_subnets" {
+  description = "Map of public subnets to create"
+  type = map(object({
+    cidr_block        = string
+    availability_zone = string
+  }))
+  default = {}
+}
+
+variable "private_subnets" {
+  description = "Map of private subnets to create"
+  type = map(object({
+    cidr_block        = string
+    availability_zone = string
+  }))
+  default = {}
 }
 
 variable "tags" {
